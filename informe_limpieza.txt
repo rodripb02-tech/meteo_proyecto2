@@ -1,0 +1,3 @@
+Registros iniciales: 604
+Registros borrados: 32
+Registros finales: 572
