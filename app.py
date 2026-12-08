@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import pandas as pd
 import requests
 
@@ -140,6 +142,7 @@ try:
 	df = pd.concat([df, estimated], ignore_index=True)
 	df = df.sort_values(["city_name", "year", "month", "data_type"])
 
+	df.to_csv(Path(__file__).with_name("meteo_data.csv"), index=False)
 	print(df)
 except requests.exceptions.RequestException as e:
 	print(f"Error en la petición: {e}")
